@@ -51,7 +51,7 @@ function AddUser() {
             <input
               type={"text"}
               className="form-control"
-              placeholder="Enter your Email"
+              placeholder="Enter your Email..."
               name="email"
               value={email}
               onChange={(e) => onInputChange(e)}
