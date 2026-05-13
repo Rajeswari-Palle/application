@@ -1,16 +1,29 @@
+import axios from "axios";
 import React, { useState } from "react";
 
 function AddUser() {
-  const [user, setUser] = useState({
+  let initialState = {
     name: "",
     userName: "",
     email: "",
-  });
+  };
+  const [user, setUser] = useState(initialState);
 
   const { name, userName, email } = user;
 
   const onInputChange = (e) => {
     setUser({ ...user, [e.target.name]: e.target.value });
+  };
+
+  const onSubmit = async () => {
+    console.log(user);
+    const { name, email } = user;
+    let res = await axios.post("http://localhost:8080/api/users", {
+      name,
+      email,
+    });
+    console.log(res);
+    setUser(initialState);
   };
 
   return (
@@ -57,7 +70,11 @@ function AddUser() {
               onChange={(e) => onInputChange(e)}
             />
           </div>
-          <button type="submit" className="btn btn-outline-primary">
+          <button
+            onClick={onSubmit}
+            type="submit"
+            className="btn btn-outline-primary"
+          >
             Submit
           </button>
           <button type="cancel" className="btn btn-outline-danger mx-2">

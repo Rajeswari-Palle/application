@@ -11,8 +11,8 @@ function Home() {
   const loadUsers = async () => {
     const result = await axios.get(
       "https://jsonplaceholder.typicode.com/users",
+      // "http://localhost:8080/api/users",
     );
-
     setUsers(result.data);
   };
 
@@ -31,7 +31,7 @@ function Home() {
           </thead>
 
           <tbody>
-            {users.slice(0, 3).map((user, index) => (
+            {users.map((user, index) => (
               <tr key={user.id}>
                 <th scope="row">{index + 1}</th>
                 <td>{user.name}</td>
